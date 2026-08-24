@@ -1,0 +1,6 @@
+{
+  "name": "Jogo da Hora - Açaí da Hora",
+  "description": "Minigame interativo do Açaí da Hora para montar seu açaí ideal com o Tucano Chef e resgatar recompensas exclusivas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
