@@ -40,7 +40,7 @@ const ACAI_DA_HORA_LOGO = 'https://res.cloudinary.com/dnkggulhp/image/upload/v17
 const MONTAGEM_PROCESSO_VIDEO = 'https://res.cloudinary.com/dnkggulhp/video/upload/v1780767931/untitled_Grok_Imagine_Video_2026-06-06_17-41-13_xcsek0.mp4';
 
 // Links Oficiais das Redes, Cardápio e Avaliações no Google
-const CARDAPIO_2_URL = 'https://acaidahora-8xvp.vercel.app/';
+const CARDAPIO_2_URL = 'https://acaidahora2-0.vercel.app/';
 const INSTAGRAM_OFICIAL_URL = 'https://www.instagram.com/acai_dahora?igsi=ZjM2eTYwcXpjYW95';
 const INSTAGRAM_FRANCES_URL = 'https://www.instagram.com/acaidahora.frances?igsi=MWVoNTR2a3o4eTdqcw==';
 const GOOGLE_REVIEW_JATIUCA_URL = 'https://g.page/r/Cc9kZs-y0pyDEAE/review';
@@ -865,15 +865,26 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Big Start Action Button */}
-              <button
-                id="btn-start-game"
-                onClick={handleStart}
-                className="w-full max-w-md h-16 md:h-18 bg-[#fbbf24] text-[#1e1b4b] rounded-2xl flex items-center justify-center gap-3 font-black text-xl md:text-2xl shadow-[0_8px_0_0_#d97706] hover:translate-y-1 hover:shadow-[0_4px_0_0_#d97706] active:translate-y-2 active:shadow-none transition-all uppercase tracking-tight cursor-pointer"
-              >
-                <span>JOGAR / INICIAR</span>
-                <ChevronRight className="w-7 h-7" />
-              </button>
+              {/* Big Ultra-Prominent Start Action Button (Pulsing & Glowing with Shine) */}
+              <div className="w-full max-w-md my-3 relative flex flex-col items-center">
+                <button
+                  id="btn-start-game"
+                  onClick={handleStart}
+                  className="w-full py-4 md:py-5 px-6 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-[#1e1b4b] rounded-2xl flex items-center justify-center gap-3.5 font-black text-2xl md:text-3xl border-2 border-white animate-btn-pulse-glow hover:brightness-110 active:scale-95 transition-all uppercase tracking-tight shadow-2xl relative overflow-hidden cursor-pointer group"
+                >
+                  {/* Glossy Diagonal Shine Sweep */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent w-full h-full animate-btn-shine pointer-events-none" />
+                  
+                  <div className="w-10 h-10 rounded-xl bg-[#1e1b4b] text-[#fbbf24] flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                    <Play className="w-6 h-6 fill-[#fbbf24] ml-0.5" />
+                  </div>
+                  <span className="tracking-wider drop-shadow">JOGAR</span>
+                  <Sparkles className="w-7 h-7 text-[#1e1b4b] fill-[#1e1b4b] shrink-0 animate-spin" style={{ animationDuration: '6s' }} />
+                </button>
+                <p className="text-[11px] md:text-xs text-yellow-300 font-black uppercase tracking-widest mt-2 flex items-center gap-1.5 animate-pulse">
+                  <span>✨</span> Clique em JOGAR para Iniciar o Minigame <span>✨</span>
+                </p>
+              </div>
             </div>
           )}
 
@@ -1852,6 +1863,31 @@ export default function App() {
           </div>
         </aside>
       </main>
+
+      {/* FLOATING STICKY "JOGAR" BUTTON THAT ACCOMPANIES SCROLL ON STEP 0 */}
+      {currentStep === 0 && (
+        <div 
+          id="sticky-floating-play-container"
+          className="fixed bottom-14 md:bottom-16 left-0 right-0 z-40 px-4 pointer-events-none flex justify-center"
+        >
+          <div className="pointer-events-auto w-full max-w-sm sm:max-w-md">
+            <button
+              id="btn-sticky-floating-play"
+              onClick={handleStart}
+              className="w-full py-3.5 md:py-4 px-6 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-[#1e1b4b] rounded-2xl flex items-center justify-center gap-3 font-black text-xl md:text-2xl border-2 border-white animate-btn-pulse-glow hover:brightness-110 active:scale-95 transition-all uppercase tracking-tight shadow-2xl relative overflow-hidden cursor-pointer"
+            >
+              {/* Glossy Diagonal Shine Sweep */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/75 to-transparent w-full h-full animate-btn-shine pointer-events-none" />
+              
+              <div className="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-[#1e1b4b] text-[#fbbf24] flex items-center justify-center shrink-0 shadow-md">
+                <Play className="w-5 h-5 md:w-6 md:h-6 fill-[#fbbf24] ml-0.5" />
+              </div>
+              <span className="tracking-wide drop-shadow">JOGAR</span>
+              <Sparkles className="w-6 h-6 text-[#1e1b4b] fill-[#1e1b4b] shrink-0" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* FOOTER WITH KIOSK INFORMATION */}
       <footer
